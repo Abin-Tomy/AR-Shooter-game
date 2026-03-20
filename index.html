@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Gesture Shooting Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay">
+        <div class="loader"></div>
+        <div id="loadingText">Initializing AR System...</div>
+        <div id="loadingProgress">
+            <div id="loadingBar"></div>
+        </div>
+        <div id="loadingHint">
+            🖐️ Use these gestures to shoot:<br>
+            <strong>Option 1:</strong> Pinch (touch index finger to thumb)<br>
+            <strong>Option 2:</strong> Point gun (fist with index finger extended)<br>
+            <strong>Option 3:</strong> Open palm then close fist<br>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen">
+        <h1 class="game-title">AR GESTURE SHOOTER</h1>
+        <div class="start-instructions">
+            <p>🎯 Shoot flying discs with hand gestures</p>
+            <p>🔥 Build combos for massive scores</p>
+            <p>⚡ Hit smaller discs for more points</p>
+        </div>
+        <button id="startButton" class="neon-button">START GAME</button>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+        <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#00ffff" stroke-width="2" />
+            <circle cx="30" cy="30" r="4" fill="#00ffff" />
+            <line x1="30" y1="5" x2="30" y2="15" stroke="#00ffff" stroke-width="2" />
+            <line x1="30" y1="45" x2="30" y2="55" stroke="#00ffff" stroke-width="2" />
+            <line x1="5" y1="30" x2="15" y2="30" stroke="#00ffff" stroke-width="2" />
+            <line x1="45" y1="30" x2="55" y2="30" stroke="#00ffff" stroke-width="2" />
+        </svg>
+    </div>
+
+    <!-- UI -->
+    <div id="ui">
+        <div id="scoreContainer">
+            <div id="score">SCORE: 0</div>
+            <div id="highScore">HIGH SCORE: 0</div>
+        </div>
+        <div id="combo">COMBO x1</div>
+        <div id="statsContainer">
+            <div class="stat">
+                <span class="stat-label">ACCURACY</span>
+                <span class="stat-value" id="accuracy">0%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">HITS</span>
+                <span class="stat-value" id="hits">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gesture Status -->
+    <div id="gestureStatus">🖐️ Waiting for hand...</div>
+
+    <!-- Webcam -->
+    <div id="videoContainer">
+        <video id="webcam" autoplay playsinline></video>
+        <div id="handDebug"></div>
+    </div>
+
+    <!-- Warning Overlay -->
+    <div id="warningOverlay" class="hidden">
+        <div class="warning-content">
+            <div class="warning-icon">💣</div>
+            <div class="warning-text">WARNING</div>
+            <div class="warning-subtext">AVOID THE BOMBS!</div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen">
+        <h2 class="game-over-title">GAME OVER</h2>
+        <div id="finalStats"></div>
+        <button id="restartButton" class="neon-button">PLAY AGAIN</button>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://unpkg.com/three@0.150.0/build/three.min.js"></script>
+
+    <!-- MediaPipe Hands - Pinned Version -->
+    <script src="https://unpkg.com/@mediapipe/hands@0.4.1646424915/hands.js"></script>
+    <script src="https://unpkg.com/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js"></script>
+
+    <!-- Game Scripts -->
+    <script src="hand-tracking.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
